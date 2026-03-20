@@ -19,7 +19,17 @@ function debounce(fn, delay) {
   };
 }
 
-// TODO: Add input validation
+const MIN_PASSWORD_LENGTH = 8;
+
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
+function validatePassword(password) {
+  return password.length >= MIN_PASSWORD_LENGTH;
+}
+
 function parseJSON(str) {
   return JSON.parse(str);
 }
@@ -33,5 +43,8 @@ module.exports = {
   capitalize,
   debounce,
   parseJSON,
-  generateId
+  generateId,
+  validateEmail,
+  validatePassword,
+  MIN_PASSWORD_LENGTH
 };
