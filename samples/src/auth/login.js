@@ -2,10 +2,25 @@
  * Login form handler
  */
 
+function validateEmail(email) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 async function handleLogin(email, password) {
-  // Basic validation
+  // Validate required fields
   if (!email || !password) {
     throw new Error('Email and password are required');
+  }
+
+  // Validate email format
+  if (!validateEmail(email)) {
+    throw new Error('Invalid email format');
+  }
+
+  // Validate password length
+  if (password.length < 8) {
+    throw new Error('Password must be at least 8 characters');
   }
 
   const response = await fetch('/api/auth/login', {
@@ -47,5 +62,6 @@ module.exports = {
   handleLogin,
   isLoggedIn,
   logout,
-  getCurrentUser
+  getCurrentUser,
+  validateEmail
 };
