@@ -5,12 +5,25 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { validateEmail, validatePassword } = require('../utils/helpers');
 
 const JWT_SECRET = 'your-secret-key'; // TODO: Move to environment variable
 
 // Login
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required' });
+  }
+
+  if (!validateEmail(email)) {
+    return res.status(400).json({ error: 'Invalid email format' });
+  }
+
+  if (!validatePassword(password)) {
+    return res.status(400).json({ error: 'Password must be at least 8 characters' });
+  }
 
   const user = await User.findByEmail(email);
   if (!user || user.password !== password) {

@@ -1,11 +1,19 @@
 /**
  * Login form handler
  */
+const { validateEmail, validatePassword } = require('../utils/helpers');
 
 async function handleLogin(email, password) {
-  // Basic validation
   if (!email || !password) {
     throw new Error('Email and password are required');
+  }
+
+  if (!validateEmail(email)) {
+    throw new Error('Invalid email format');
+  }
+
+  if (!validatePassword(password)) {
+    throw new Error('Password must be at least 8 characters');
   }
 
   const response = await fetch('/api/auth/login', {
@@ -47,5 +55,7 @@ module.exports = {
   handleLogin,
   isLoggedIn,
   logout,
-  getCurrentUser
+  getCurrentUser,
+  validateEmail,
+  validatePassword
 };
