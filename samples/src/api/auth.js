@@ -5,12 +5,18 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { validateLoginInput } = require('./loginValidation');
 
 const JWT_SECRET = 'your-secret-key'; // TODO: Move to environment variable
 
 // Login
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
+
+  const validation = validateLoginInput(email, password);
+  if (!validation.valid) {
+    return res.status(validation.status).json({ error: validation.error });
+  }
 
   const user = await User.findByEmail(email);
   if (!user || user.password !== password) {
